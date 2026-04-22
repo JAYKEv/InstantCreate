@@ -1,38 +1,239 @@
-.App {
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  color: #0f172a;
+}
+
+.app-main {
+  width: min(860px, 92vw);
+  margin: 0 auto;
+  padding: 48px 0 60px;
+}
+
+h1 {
+  margin: 0;
   text-align: center;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.tagline {
+  margin: 10px 0 28px;
+  text-align: center;
+  color: #475569;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.prompt-section {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.prompt-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.prompt-input:focus {
+  outline: 2px solid #6366f1;
+  outline-offset: 1px;
+}
+
+.generate-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(120deg, #4f46e5, #7c3aed);
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.generate-btn:hover:enabled {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.generate-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.simulate-btn {
+  border: 1px solid #a5b4fc;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #3730a3;
+  background: #eef2ff;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cancel-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #334155;
+  background: #fff;
+}
+
+.streaming-indicator {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.latency-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.latency-chip {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.latency-chip.selected {
+  border-color: #6366f1;
+  color: #3730a3;
+  background: #e0e7ff;
+}
+
+.metrics-panel {
+  margin-bottom: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 10px 12px;
+  color: #334155;
+}
+
+.metrics-panel p {
+  margin: 4px 0;
+}
+
+.system-title {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.interrupt-note {
+  color: #7c2d12;
+  font-size: 0.9rem;
+}
+
+.display-subtitle {
+  margin: 0 0 14px;
+  color: #334155;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.image-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e2e8f0;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.image-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.15);
+}
+
+.generated-image,
+.skeleton {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.skeleton {
+  min-height: 100%;
+  background: linear-gradient(100deg, #e2e8f0 30%, #f8fafc 45%, #e2e8f0 60%);
+  background-size: 220% 100%;
+  animation: shimmer 1.1s infinite linear;
+}
+
+.remix-btn {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.fade-in {
+  animation: fade-in 280ms ease both;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
+@keyframes fade-in {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: scale(0.98);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 680px) {
+  .image-grid {
+    grid-template-columns: 1fr;
   }
 }
